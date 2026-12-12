@@ -130,7 +130,7 @@ return {
               defaults = {
                 auth_method = "chat-gpt",
                 session_config_options = {
-                  model = "gpt-5.4",
+                  model = "gpt-5.6-luna",
                 },
               },
             })
@@ -141,7 +141,7 @@ return {
         chat = {
           adapter = {
             name = "codex",
-            model = "gpt-5.4",
+            model = "gpt-5.6-luna",
           },
           roles = {
             llm = function(adapter)
