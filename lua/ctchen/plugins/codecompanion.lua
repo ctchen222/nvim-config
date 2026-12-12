@@ -86,14 +86,6 @@ return {
           },
         },
       },
-      interactions = {
-        chat = {
-          roles = {
-            llm = "Codex",
-            user = "You",
-          },
-        },
-      },
       display = {
         chat = {
           window = {
@@ -145,11 +137,17 @@ return {
           end,
         },
       },
-      strategies = {
+      interactions = {
         chat = {
           adapter = {
             name = "codex",
             model = "gpt-5.4",
+          },
+          roles = {
+            llm = function(adapter)
+              return "CodeCompanion (" .. adapter.formatted_name .. ")"
+            end,
+            user = "You",
           },
           send = {
             modes = { "n", "i" },
@@ -172,6 +170,12 @@ return {
               description = "Reject change (all in normal, selection in visual)",
             },
           },
+        },
+        cmd = {
+          adapter = "copilot",
+        },
+        background = {
+          adapter = "copilot",
         },
       },
       -- 自定義 commit message prompt，使用英文
@@ -426,6 +430,16 @@ Format your response as:
     },
     config = function(_, opts)
       require("codecompanion").setup(opts)
+      -- v19.22.0: eager ACP startup can race the first submit and replace
+      -- the initialized Codex process. Let submit establish its own session.
+      local helpers = require("codecompanion.interactions.chat.helpers")
+      local connect = helpers.create_acp_connection
+      helpers.create_acp_connection = function(chat, cb)
+        if chat.adapter.name == "codex" and not cb then
+          return
+        end
+        return connect(chat, cb)
+      end
       set_codecompanion_highlights()
     end,
     keys = {
@@ -499,3 +513,4 @@ Format your response as:
     },
   },
 }
+

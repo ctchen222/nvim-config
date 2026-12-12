@@ -91,6 +91,10 @@ return {
       local query = action.query
       local group = action.group or "textobjects"
       vim.keymap.set({ "n", "x", "o" }, key, function()
+        if vim.wo.diff and (key == "]c" or key == "[c") then
+          vim.cmd.normal({ vim.v.count1 .. key, bang = true })
+          return
+        end
         move[method](query, group)
       end, { desc = method .. " " .. query })
     end
@@ -104,3 +108,4 @@ return {
     vim.keymap.set({ "n", "x", "o" }, "T", repeat_move.builtin_T_expr, { expr = true })
   end,
 }
+

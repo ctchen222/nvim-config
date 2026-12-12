@@ -1,6 +1,10 @@
 return {
-  dir = "/Users/ctchen/Development/project/openspec.nvim",
+  url = "https://github.com/ctchen222/openspec.nvim",
   name = "openspec.nvim",
+  -- Keep Neovim usable offline; lazy.nvim will load this once installed.
+  cond = function()
+    return vim.fn.isdirectory(vim.fn.stdpath("data") .. "/lazy/openspec.nvim") == 1
+  end,
   config = function()
     require("openspec").setup({
       context = {
@@ -54,3 +58,4 @@ return {
     })
   end,
 }
+

@@ -213,3 +213,4 @@ return {
     { "<leader>nc", "<cmd>ObsidianTOC<cr>", desc = "Obsidian: Table of contents" },
   },
 }
+

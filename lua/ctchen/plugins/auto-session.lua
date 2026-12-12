@@ -14,3 +14,4 @@ return {
     keymap.set("n", "<leader>ws", "<cmd>AutoSession save<CR>", { desc = "Save session for auto session root dir" })
   end,
 }
+

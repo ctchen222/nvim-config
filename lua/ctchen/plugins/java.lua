@@ -79,7 +79,7 @@ return {
       callback = function()
         local config = {
           cmd = {
-            "java",
+            "/opt/homebrew/opt/openjdk/bin/java", -- latest jdtls requires Java 25+ (brew openjdk)
             "-Declipse.application=org.eclipse.jdt.ls.core.id1",
             "-Dosgi.bundles.defaultStartLevel=4",
             "-Declipse.product=org.eclipse.jdt.ls.core.product",
@@ -171,11 +171,11 @@ return {
                 runtimes = {
                 {
                   name = "JavaSE-11",
-                  path = "/opt/homebrew/Cellar/openjdk@11/11.0.25/libexec/openjdk.jdk/Contents/Home",
+                  path = "/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home",
                 },
                 {
-                  name = "JavaSE-22",
-                  path = "/Library/Java/JavaVirtualMachines/jdk-22.jdk/Contents/Home",
+                  name = "JavaSE-21",
+                  path = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
                   default = true,
                 },
               },
@@ -232,3 +232,4 @@ return {
     })
   end,
 }
+

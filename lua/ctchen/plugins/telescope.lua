@@ -287,3 +287,4 @@ return {
     keymap.set("n", "<leader>gS", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
   end,
 }
+

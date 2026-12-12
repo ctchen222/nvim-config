@@ -23,3 +23,4 @@ return {
     { "<leader>lh", "<cmd>LivePreview help<cr>", desc = "LivePreview: Help" },
   },
 }
+

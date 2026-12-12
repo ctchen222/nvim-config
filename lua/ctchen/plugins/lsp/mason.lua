@@ -193,7 +193,10 @@ return {
       ensure_installed = {
         "prettier", -- prettier formatter
         "stylua", -- lua formatter
-        "ruff", -- python linter + formatter (replaces isort, black, pylint)
+        "ruff", -- python linter
+        "black", -- python formatter (scpbackend README)
+        "isort", -- python import sorter (scpbackend README, --profile black)
+        "autopep8", -- python indentation fixes (E11) before isort/black
         -- "eslint_d", -- Disabled: doesn't work with pnpm monorepos
         "sqlfluff", -- sql formatter
         -- Java tools
@@ -204,3 +207,4 @@ return {
     })
   end,
 }
+

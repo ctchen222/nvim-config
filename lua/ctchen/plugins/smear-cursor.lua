@@ -22,3 +22,4 @@ return {
     -- min_distance_emit_particles = 0,
   },
 }
+

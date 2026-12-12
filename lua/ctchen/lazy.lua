@@ -34,3 +34,4 @@ require("lazy").setup({ { import = "ctchen.plugins" }, { import = "ctchen.plugin
     },
   },
 })
+

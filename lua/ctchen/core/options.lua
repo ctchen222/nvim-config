@@ -18,6 +18,9 @@ opt.expandtab = true -- expand tab to spaces
 
 opt.wrap = false
 
+-- 存檔不自動補結尾換行，保留檔案原狀；需要結尾換行的專案由 formatter（prettier/black）負責
+opt.fixendofline = false
+
 -- search settings
 opt.ignorecase = true -- ignore case when searching
 opt.smartcase = true -- if you include mixed case in your search, assumes you want case-sensitive
@@ -62,3 +65,24 @@ vim.filetype.add({
     tmpl = "gotmpl",
   },
 })
+
+
+-- Make Go-installed tools (gopls, goimports, ...) visible to Neovim
+local gobin = vim.fn.expand("~/go/bin")
+if vim.fn.isdirectory(gobin) == 1 and not vim.env.PATH:find(gobin, 1, true) then
+  vim.env.PATH = gobin .. ":" .. vim.env.PATH
+end
+
+-- Auto-activate ~/venvs/<repo name> (same effect as `source bin/activate`) so pyright,
+-- terminals and :!python use the project's environment. Runs before plugins load, so
+-- every LSP/job started later inherits it; an already-activated venv wins.
+if not vim.env.VIRTUAL_ENV then
+  local cwd = vim.uv.cwd()
+  local root = vim.fs.root(cwd, ".git") or cwd
+  local venv = vim.fn.expand("~/venvs/") .. vim.fs.basename(root)
+  if vim.fn.executable(venv .. "/bin/python") == 1 then
+    vim.env.VIRTUAL_ENV = venv
+    vim.env.PATH = venv .. "/bin:" .. vim.env.PATH
+    vim.env.PYTHONHOME = nil
+  end
+end
