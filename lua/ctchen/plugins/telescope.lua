@@ -267,7 +267,22 @@ return {
     keymap.set("n", "<leader>fm", "<cmd>Telescope marks<cr>", { desc = "Marks" })
 
     -- Git
-    keymap.set("n", "<leader>gc", "<cmd>Telescope git_commits<cr>", { desc = "Git commits" })
+    keymap.set("n", "<leader>fC", function()
+      require("telescope.builtin").git_commits({
+        attach_mappings = function(_, _)
+          actions.select_default:replace(function(prompt_bufnr)
+            local entry = require("telescope.actions.state").get_selected_entry()
+            if not entry then
+              return
+            end
+
+            actions.close(prompt_bufnr)
+            require("gitsigns").diff(entry.value, nil, { commit = true })
+          end)
+          return true
+        end,
+      })
+    end, { desc = "Browse commit changes" })
     keymap.set("n", "<leader>gC", "<cmd>Telescope git_bcommits<cr>", { desc = "Buffer commits" })
     keymap.set("n", "<leader>gS", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
   end,
