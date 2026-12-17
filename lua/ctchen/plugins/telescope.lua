@@ -267,9 +267,10 @@ return {
     keymap.set("n", "<leader>fm", "<cmd>Telescope marks<cr>", { desc = "Marks" })
 
     -- Git
-    keymap.set("n", "<leader>fC", function()
+    local function pick_commit(title, on_select)
       require("telescope.builtin").git_commits({
-        attach_mappings = function(_, _)
+        prompt_title = title,
+        attach_mappings = function()
           actions.select_default:replace(function(prompt_bufnr)
             local entry = require("telescope.actions.state").get_selected_entry()
             if not entry then
@@ -277,12 +278,29 @@ return {
             end
 
             actions.close(prompt_bufnr)
-            require("gitsigns").diff(entry.value, nil, { commit = true })
+            vim.schedule(function()
+              on_select(entry.value)
+            end)
           end)
           return true
         end,
       })
+    end
+
+    keymap.set("n", "<leader>fC", function()
+      pick_commit("Git commits", function(commit)
+        require("gitsigns").diff(commit, nil, { commit = true })
+      end)
     end, { desc = "Browse commit changes" })
+
+    keymap.set("n", "<leader>hC", function()
+      pick_commit("1/2 Select base commit", function(base)
+        pick_commit("2/2 Compare " .. base:sub(1, 8) .. " to", function(target)
+          require("gitsigns").diff(base .. ".." .. target)
+        end)
+      end)
+    end, { desc = "Compare two commits" })
+
     keymap.set("n", "<leader>gC", "<cmd>Telescope git_bcommits<cr>", { desc = "Buffer commits" })
     keymap.set("n", "<leader>gS", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
   end,
