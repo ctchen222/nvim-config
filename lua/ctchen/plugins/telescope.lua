@@ -293,6 +293,10 @@ return {
       end)
     end, { desc = "Browse commit changes" })
 
+    keymap.set("n", "<leader>hM", function()
+      require("ctchen.merge_review").pick()
+    end, { desc = "Review merge conflicts" })
+
     keymap.set("n", "<leader>hC", function()
       pick_commit("1/2 Select base commit", function(base)
         pick_commit("2/2 Compare " .. base:sub(1, 8) .. " to", function(target)
