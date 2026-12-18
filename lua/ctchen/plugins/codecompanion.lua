@@ -90,6 +90,7 @@ return {
         chat = {
           window = {
             width = 0.56,
+            opts = { linebreak = false, breakindent = false },
             border = "rounded",
           },
           fold_reasoning = true,

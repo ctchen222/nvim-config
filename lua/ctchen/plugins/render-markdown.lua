@@ -61,7 +61,7 @@ return {
         vim.treesitter.start(bufnr, "markdown")
       end
       vim.wo.wrap = true
-      vim.wo.linebreak = true
+      vim.wo.linebreak = not is_codecompanion
       vim.wo.breakindent = not is_codecompanion
     end
 
@@ -77,6 +77,11 @@ return {
       pattern = { "markdown", "codecompanion" },
       callback = function(args)
         configure_buffer(args.buf)
+        if args.match == "codecompanion" then
+          vim.keymap.set("n", "<leader>mw", function()
+            vim.wo.wrap = not vim.wo.wrap
+          end, { buffer = args.buf, desc = "Markdown: Toggle wrapping for wide tables" })
+        end
       end,
     })
 
