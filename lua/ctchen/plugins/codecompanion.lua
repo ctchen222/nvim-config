@@ -89,7 +89,7 @@ return {
       display = {
         chat = {
           window = {
-            width = 0.56,
+            width = 0.5,
             opts = { linebreak = false, breakindent = false },
             border = "rounded",
           },
